@@ -10,6 +10,25 @@ function App() {
   const [playlists, setPlaylists] = useState([]);
 
   useEffect(()=>{
+    const initAuth = async () => {
+      // Check for existing token in localStorage first
+      const storedToken = window.localStorage.getItem('spotify_access_token');
+      if (storedToken && !token) {
+        setToken(storedToken);
+        return;
+      }
+
+      // Try to get token from URL (after redirect)
+      const accessToken = await getAccessTokenFromUrl();
+      if(accessToken){
+        setToken(accessToken);
+      }
+    };
+
+    initAuth();
+  }, []);
+
+  useEffect(()=>{
     if(token){
       fetch("https://api.spotify.com/v1/me",{
         headers:{
@@ -42,13 +61,6 @@ function App() {
       }).catch((error) =>{
         // console.error("Error: ",error)
       })
-    }
-    // console.log(playlists)
-    const accessToken = getAccessTokenFromUrl();
-    if(accessToken){
-      // console.log("Access Token: ",accessToken)
-      setToken(accessToken);
-      window.history.pushState({},"","/");
     }
   },[token]);
 
