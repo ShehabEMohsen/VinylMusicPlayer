@@ -10,3 +10,12 @@
     width: 10rem;
     cursor: pointer;
 }
+
+@media only screen and (max-width: 950px){
+    .albums-bar{
+        justify-content: center;
+    }
+    .albums-bar img{
+        width: 6rem;
+    }
+}

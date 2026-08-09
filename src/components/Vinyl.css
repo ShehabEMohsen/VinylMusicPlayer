@@ -158,19 +158,19 @@
         display: none;
     }
     .vinyl{
-        width: 35rem;
-    height: 35rem;
-    background-color: black;
-    border-radius: 999999px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position:relative;
-    left:0;
+        width: min(85vw, 22rem);
+        height: min(85vw, 22rem);
+        background-color: black;
+        border-radius: 999999px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        left: 0;
     }
     .arm{
-        width: 10px;
-        height: 20rem;
+        width: 8px;
+        height: min(38vw, 14rem);
         background-color: #f0f0f0;
         position: relative;
         z-index: 100;
@@ -183,8 +183,18 @@
         transform: rotate(-12deg);
         animation: smallArmBack 0.7s ease-in-out;
     }
+    .pin{
+        width: 22px;
+        height: 22px;
+    }
     .moving-arm{
         animation: smallArm 0.7s ease-in-out forwards;
+    }
+    .song-name{
+        font-size: 1.5rem;
+    }
+    .artist-name{
+        font-size: 1rem;
     }
 }
 @keyframes smallArmBack{

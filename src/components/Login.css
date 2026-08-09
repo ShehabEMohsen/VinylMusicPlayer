@@ -31,3 +31,11 @@ h1 {
     letter-spacing: -6.5px;
     overflow-wrap: break-world;
  }
+
+ @media only screen and (max-width: 950px){
+    .login-button{
+        padding: 14px 32px;
+        min-width: 140px;
+        font-size: 13px;
+    }
+}
