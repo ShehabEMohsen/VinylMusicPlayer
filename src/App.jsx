@@ -9,48 +9,65 @@ function App() {
   const [userInfo, setUserInfo] = useState(null);
   const [playlists, setPlaylists] = useState([]);
 
-  useEffect(()=>{
-    if(token){
-      fetch("https://api.spotify.com/v1/me",{
-        headers:{
+useEffect(() => {
+  const handleSpotifyCallback = async () => {
+    // Check if Spotify redirected back with an authorization code
+    const accessToken = await getAccessTokenFromUrl();
+
+    if (accessToken) {
+      setToken(accessToken);
+
+      // Remove ?code=... from the URL
+      window.history.replaceState({}, "", "/");
+
+      return;
+    }
+
+    // If we already have a token, fetch the user's Spotify data
+    if (token) {
+      fetch("https://api.spotify.com/v1/me", {
+        headers: {
           Authorization: `Bearer ${token}`,
         },
-      }).then ((response) =>{
-        if (!response.ok){
-          throw new Error("Failed to fetch information");
-        }
-        return response.json();
-      }).then((data)=>{
-        // console.log("User info: ",data);
-        setUserInfo(data);
-
-        fetch(`https://api.spotify.com/v1/users/${data.id}/playlists`,{
-          headers:{
-            Authorization: `Bearer ${token}`,
-          },
-        }).then((response)=>{
-          if(!response.ok){
-            throw new Error("Failed to fetch playlists");
-          }
-          return response.json();
-        }).then((playlistsData)=>{
-          // console.log("Playlists: ", playlistsData);
-          setPlaylists(playlistsData.items||[]);
-        }).catch((error)=>{
-          // console.error("Error fetching playlists: ", error);
-        })
-      }).catch((error) =>{
-        // console.error("Error: ",error)
       })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error("Failed to fetch information");
+          }
+
+          return response.json();
+        })
+        .then((data) => {
+          setUserInfo(data);
+
+          fetch(`https://api.spotify.com/v1/users/${data.id}/playlists`, {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error("Failed to fetch playlists");
+              }
+
+              return response.json();
+            })
+            .then((playlistsData) => {
+              setPlaylists(playlistsData.items || []);
+            })
+            .catch((error) => {
+              console.error("Error fetching playlists:", error);
+            });
+        })
+        .catch((error) => {
+          console.error("Error fetching user information:", error);
+        });
     }
-    // console.log(playlists)
-    const accessToken = getAccessTokenFromUrl();
-    if(accessToken){
-      // console.log("Access Token: ",accessToken)
-      setToken(accessToken);
-      window.history.pushState({},"","/");
-    }
-  },[token]);
+  };
+
+  handleSpotifyCallback();
+}, [token]);
+
 
   return (
     <>

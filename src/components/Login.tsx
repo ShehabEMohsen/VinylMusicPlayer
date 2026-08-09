@@ -3,8 +3,9 @@ import { getSpotifyAuthUrl } from "../utils/auth";
 import "./Login.css";
 
 function Login() {
-  const handleLogin = () => {
-    window.location.href = getSpotifyAuthUrl();
+  const handleLogin = async () => {
+    const authUrl = await getSpotifyAuthUrl();
+    window.location.href = authUrl;
   };
 
   return (
