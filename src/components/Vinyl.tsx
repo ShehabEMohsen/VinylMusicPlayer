@@ -19,7 +19,6 @@ function Vinyl({ user, token }) {
     const checkPlaybackState = async () => {
       try {
         const response = await fetch("https://api.spotify.com/v1/me/player", {
-          method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -30,6 +29,7 @@ function Vinyl({ user, token }) {
           return;
         }
         const data = await response.json();
+        console.log("Player response:", response.status, data);
         const isPlaying = data.is_playing;
         setMove(isPlaying);
         setMusicPlaying(isPlaying);
@@ -38,7 +38,7 @@ function Vinyl({ user, token }) {
         if (data.item) {
           setSongName(data.item.name);
           setArtistName(
-            data.item.artists.map((artist) => artist.name).join(",")
+            data.item.artists.map((artist) => artist.name).join(","),
           );
           setAlbumCover(data.item.album.images[0].url);
 
